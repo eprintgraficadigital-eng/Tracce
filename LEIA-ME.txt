@@ -1,4 +1,4 @@
-TRAÇO — PACOTE PWA (versão 1.5)
+TRAÇO — PACOTE PWA (versão 1.6)
 
 O programa continua sendo um único arquivo HTML (index.html). Os outros arquivos existem só para o navegador instalar o Traço como aplicativo e abri-lo sem internet.
 
@@ -34,21 +34,31 @@ USO NO CELULAR E NO TABLET
 - Um dedo usa a ferramenta atual. Dois dedos: pinça para ampliar ou reduzir e arrastar para mover a tela.
 - Toque longo abre o menu de contexto; toque duplo edita texto ou suaviza um nó.
 - As alças de seleção e dos nós ficam maiores em telas de toque.
+- Sem teclado, use o botão "⊥ Reta" na barra de baixo: ligado, tudo se comporta como se o SHIFT estivesse apertado (veja a seção abaixo).
 - Os menus (Arquivo, Editar…) rolam para os lados na barra do topo; a barra de valores (X, Y, L, A, cores) também rola para os lados.
 - As réguas começam desligadas no celular (Opções > Réguas para ligar).
 - No celular, "Salvar projeto" baixa o arquivo .traco.json, porque o Chrome do Android não deixa escolher a pasta. No computador, "Salvar como…" abre a janela de escolher pasta e nome.
+
+TRAVAR EM RETA, GIRAR E INCLINAR (novidades da v1.6)
+- Travar em reta: segure SHIFT enquanto arrasta para travar o movimento em direita, esquerda, cima, baixo ou diagonais de 45°. Vale para mover objetos, mover nós e segmentos no editor de nós, puxar alças de curva, desenhar linhas e colocar pontos com a caneta. O botão "⊥ Reta" (barra de baixo) deixa o travamento ligado sem segurar SHIFT, útil no celular.
+- Com SHIFT apertado antes de clicar em um objeto ou nó que já está selecionado, ele não sai da seleção: se você só clicar, ele é removido da seleção; se arrastar, ele se move em reta.
+- Giro e inclinação: clique em um objeto para ver as alças de tamanho e clique de novo nele (sem arrastar) para trocar para as alças de giro (nos cantos) e de inclinação (setas no meio das bordas). Um novo clique volta para as alças de tamanho. Também dá para alternar em Editar > Alternar giro e inclinação.
+  Arrastar uma seta do topo ou da base inclina na horizontal; setas dos lados inclinam na vertical. Com SHIFT, o giro e a inclinação andam de 15° em 15°.
+- Painel Inclinar (Janelas > Inclinar, ou rolar o painel lateral): ângulos X e Y, ponto de ancoragem opcional, número de cópias e botão Aplicar. X positivo inclina o topo para a direita; Y positivo levanta o lado direito. Com cópias, o original fica no lugar e cada cópia recebe uma inclinação a mais que a anterior.
+- A inclinação vale para objetos vetoriais (curvas, formas). Texto e imagem avisam que não podem ser inclinados; é preciso converter antes.
 
 SOBRE OS DADOS
 O backup de verdade dos seus trabalhos é o arquivo .traco.json. O Traço também guarda no navegador uma cópia de recuperação, os trabalhos recentes e os modelos de formato personalizados. Esses dados ficam no navegador daquele aparelho e domínio: limpar os dados do site apaga tudo isso, e trocar de navegador, de aparelho ou de endereço começa do zero. Como o github.io é o mesmo domínio para todos os seus repositórios, "limpar dados do site" afeta todos os apps publicados nele.
 
 ATUALIZAÇÃO DO APLICATIVO
-Esta versão usa o cache "traco-pwa-v1.5". Para publicar uma versão nova:
+Esta versão usa o cache "traco-pwa-v1.6". Para publicar uma versão nova:
 1. Substitua index.html (e os demais arquivos que mudaram) no GitHub.
-2. Troque o número em CACHE_NAME no service-worker.js (ex.: traco-pwa-v1.6) e o número em APP_SHELL, se for o caso.
+2. Troque o número em CACHE_NAME no service-worker.js (ex.: traco-pwa-v1.7) e o número em APP_SHELL, se for o caso.
 3. Abra o Traço com internet: aparece a faixa "Nova versão do Traço pronta" com o botão "Atualizar agora". Se escolher "Depois", a versão nova entra na próxima vez que abrir.
 A versão que está aberta aparece ao lado do nome "Traço" no topo e em Opções > Versões do Traço…
 
 HISTÓRICO DE VERSÕES
+1.6 (29/11/2026) Travar em reta com SHIFT (objetos, nós, alças, segmentos, linhas e caneta) e botão ⊥ Reta; giro e inclinação por alças; painel Inclinar.
 1.5 (25/11/2026) Aplicativo instalável (PWA) para o GitHub Pages, com uso sem internet; adaptação para celular e tablet.
 1.4 (25/11/2026) Salvar como; modelos de formato personalizados; suavização de cantos só no editor de nós; versão visível.
 1.3 (25/11/2026) Pontilhado com tamanho e distância; cadeado de proporção depois das medidas L e A.
