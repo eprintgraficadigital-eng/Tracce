@@ -1,4 +1,4 @@
-TRAÇO — PACOTE PWA (versão 1.6)
+TRAÇO — PACOTE PWA (versão 1.13)
 
 O programa continua sendo um único arquivo HTML (index.html). Os outros arquivos existem só para o navegador instalar o Traço como aplicativo e abri-lo sem internet.
 
@@ -7,22 +7,6 @@ ARQUIVOS
 - manifest.webmanifest: nome, ícones, escopo e modo standalone.
 - service-worker.js: guarda o programa no aparelho para abrir sem internet depois do primeiro acesso e avisa quando há versão nova.
 - icons/: icon-192.png, icon-512.png, icon-maskable-512.png, apple-touch-icon.png e favicon-32.png.
-
-PUBLICAÇÃO NO GITHUB PAGES
-Atenção: não coloque estes arquivos na raiz do repositório Gestor_Grafica, porque o index.html do Traço substituiria o da Gestão da Gráfica.
-
-Opção A (recomendada): repositório novo
-1. Crie um repositório novo, por exemplo "Traco".
-2. Envie para a raiz dele: index.html, manifest.webmanifest, service-worker.js e a pasta icons/ (mantenha esses nomes).
-3. Em Settings > Pages, escolha "Deploy from a branch", branch main e pasta / (root).
-4. Aguarde a publicação. O endereço será parecido com https://eprintgraficadigital-eng.github.io/Traco/
-
-Opção B: pasta dentro do repositório que já existe
-1. Crie uma pasta "traco" no repositório e coloque dentro dela index.html, manifest.webmanifest, service-worker.js e icons/.
-2. Não altere o index.html da raiz.
-3. O endereço será parecido com https://eprintgraficadigital-eng.github.io/Gestor_Grafica/traco/
-
-Os caminhos dos arquivos são relativos, então funcionam nas duas opções. O endereço precisa ser https (o GitHub Pages já é).
 
 INSTALAR COMO APLICATIVO
 - Chrome no Android: abra o endereço, toque em ⋮ e escolha "Instalar app" (ou "Adicionar à tela inicial").
@@ -47,17 +31,30 @@ TRAVAR EM RETA, GIRAR E INCLINAR (novidades da v1.6)
 - Painel Inclinar (Janelas > Inclinar, ou rolar o painel lateral): ângulos X e Y, ponto de ancoragem opcional, número de cópias e botão Aplicar. X positivo inclina o topo para a direita; Y positivo levanta o lado direito. Com cópias, o original fica no lugar e cada cópia recebe uma inclinação a mais que a anterior.
 - A inclinação vale para objetos vetoriais (curvas, formas). Texto e imagem avisam que não podem ser inclinados; é preciso converter antes.
 
+INTERSEÇÃO, SOLDAR, CORTAR E APARAR
+- Com grupos: o grupo vale como um objeto só. Na Interseção com um objeto sólido, cada peça do grupo é recortada pelo sólido e mantém a própria cor; as peças que sobram ficam agrupadas. Em Cortar, o objeto de baixo é cortado pelos de cima (um grupo de cima funciona como uma forma só). Com dois ou mais grupos na Interseção, o resultado é um único objeto.
+- Se os objetos não se sobrepõem, a Interseção avisa "Interseção vazia" e não altera nada (antes criava uma camada invisível e apagava os originais).
+- O resultado usa o preenchimento e o contorno do objeto de baixo; se esse objeto for invisível (sem preenchimento e sem contorno), usa os do primeiro objeto visível.
+- Interseção de objetos abertos (linhas) não gera área: use formas fechadas.
+
 SOBRE OS DADOS
 O backup de verdade dos seus trabalhos é o arquivo .traco.json. O Traço também guarda no navegador uma cópia de recuperação, os trabalhos recentes e os modelos de formato personalizados. Esses dados ficam no navegador daquele aparelho e domínio: limpar os dados do site apaga tudo isso, e trocar de navegador, de aparelho ou de endereço começa do zero. Como o github.io é o mesmo domínio para todos os seus repositórios, "limpar dados do site" afeta todos os apps publicados nele.
 
 ATUALIZAÇÃO DO APLICATIVO
-Esta versão usa o cache "traco-pwa-v1.6". Para publicar uma versão nova:
+Esta versão usa o cache "traco-pwa-v1.13". Para publicar uma versão nova:
 1. Substitua index.html (e os demais arquivos que mudaram) no GitHub.
-2. Troque o número em CACHE_NAME no service-worker.js (ex.: traco-pwa-v1.7) e o número em APP_SHELL, se for o caso.
+2. Troque o número em CACHE_NAME no service-worker.js (ex.: traco-pwa-v1.14) e o número em APP_SHELL, se for o caso.
 3. Abra o Traço com internet: aparece a faixa "Nova versão do Traço pronta" com o botão "Atualizar agora". Se escolher "Depois", a versão nova entra na próxima vez que abrir.
 A versão que está aberta aparece ao lado do nome "Traço" no topo e em Opções > Versões do Traço…
 
 HISTÓRICO DE VERSÕES
+1.13 (30/11/2026) Nova ferramenta Cortar (faca, atalho K): arraste uma linha sobre as formas e elas são divididas em peças separadas. Shift trava em 45°. Vale para a seleção ou, sem seleção, para todas as formas da folha. Formas fechadas são cortadas por uma linha reta; linhas abertas são partidas nos pontos onde a faca as cruza.
+1.12 (30/11/2026) Corrigido: a edição de texto não abria ao criar um texto ou clicar nele com a ferramenta Texto (faltava declarar a variável da barra de tamanho do texto).
+1.11 (30/11/2026) Forma (A): caixa de seleção de nós. Arraste no espaço vazio (ou dentro da forma, longe das bordas) e os nós dentro da caixa são selecionados enquanto ela passa; Shift soma à seleção atual.
+1.10 (30/11/2026) Nova janela Símbolos: biblioteca de vetores/ícones/materiais gráficos guardada no aparelho (IndexedDB) e reutilizável em qualquer trabalho; transformar objeto em símbolo (painel, menu Editar, botão direito); inserir só o vetor na folha (duplo clique ou arrastar); renomear, excluir, exportar e importar a biblioteca (.json).
+1.9 (30/11/2026) Cores: seletor de cor próprio com abas RGB, HSL, HEX e CMYK em todas as caixas de cor, e modo de cor do trabalho RGB/CMYK (Opções e painel Cores); barra superior com Largura, Altura e cadeado em bloco próprio, e botões de edição de nós em uma linha; painéis laterais começam minimizados, com ícones na lateral direita; conversão CMYK que imita a impressão (ciano 100% = azul-claro de gráfica).
+1.8 (30/11/2026) Interseção e Cortar com grupos: o grupo vale como um objeto só e cada peça é recortada mantendo a própria cor; Aparar não apara peças do mesmo grupo entre si.
+1.7 (29/11/2026) Correção da Interseção e das operações de formas: resultado vazio não cria mais camada invisível nem apaga os originais.
 1.6 (29/11/2026) Travar em reta com SHIFT (objetos, nós, alças, segmentos, linhas e caneta) e botão ⊥ Reta; giro e inclinação por alças; painel Inclinar.
 1.5 (25/11/2026) Aplicativo instalável (PWA) para o GitHub Pages, com uso sem internet; adaptação para celular e tablet.
 1.4 (25/11/2026) Salvar como; modelos de formato personalizados; suavização de cantos só no editor de nós; versão visível.
