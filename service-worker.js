@@ -1,7 +1,7 @@
-/* Traço — Service Worker (versão 1.13)
+/* Traço — Service Worker (versão 1.17)
    Faz o programa abrir mesmo sem internet depois do primeiro acesso.
-   Ao publicar uma versão nova, troque o número em CACHE_NAME (ex.: traco-pwa-v1.14). */
-const CACHE_NAME = 'traco-pwa-v1.13';
+   Ao publicar uma versão nova, troque o número em CACHE_NAME (ex.: traco-pwa-v1.15). */
+const CACHE_NAME = 'traco-pwa-v1.17';
 const APP_SHELL = [
   './',
   './index.html',

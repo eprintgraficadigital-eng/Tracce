@@ -1,4 +1,7 @@
-TRAÇO — PACOTE PWA (versão 1.13)
+1.17 (03/12/2026) Vetorizar imagem (popup, a partir da imagem selecionada, mantém a original) e Gerar QR Code (vetor na folha). Rastrear imagem continua separado.
+1.16 (03/12/2026) Rastrear imagem (menu Editar): converte imagem escura rasterizada em caminhos vetoriais, com limite de luminosidade.
+1.15 (03/12/2026) Ctrl+K separa texto (linhas, palavras e letras); camadas: pasta do grupo recolhe e expande.
+TRAÇO — PACOTE PWA (versão 1.16)
 
 O programa continua sendo um único arquivo HTML (index.html). Os outros arquivos existem só para o navegador instalar o Traço como aplicativo e abri-lo sem internet.
 
@@ -7,6 +10,22 @@ ARQUIVOS
 - manifest.webmanifest: nome, ícones, escopo e modo standalone.
 - service-worker.js: guarda o programa no aparelho para abrir sem internet depois do primeiro acesso e avisa quando há versão nova.
 - icons/: icon-192.png, icon-512.png, icon-maskable-512.png, apple-touch-icon.png e favicon-32.png.
+
+PUBLICAÇÃO NO GITHUB PAGES
+Atenção: não coloque estes arquivos na raiz do repositório Gestor_Grafica, porque o index.html do Traço substituiria o da Gestão da Gráfica.
+
+Opção A (recomendada): repositório novo
+1. Crie um repositório novo, por exemplo "Traco".
+2. Envie para a raiz dele: index.html, manifest.webmanifest, service-worker.js e a pasta icons/ (mantenha esses nomes).
+3. Em Settings > Pages, escolha "Deploy from a branch", branch main e pasta / (root).
+4. Aguarde a publicação. O endereço será parecido com https://eprintgraficadigital-eng.github.io/Traco/
+
+Opção B: pasta dentro do repositório que já existe
+1. Crie uma pasta "traco" no repositório e coloque dentro dela index.html, manifest.webmanifest, service-worker.js e icons/.
+2. Não altere o index.html da raiz.
+3. O endereço será parecido com https://eprintgraficadigital-eng.github.io/Gestor_Grafica/traco/
+
+Os caminhos dos arquivos são relativos, então funcionam nas duas opções. O endereço precisa ser https (o GitHub Pages já é).
 
 INSTALAR COMO APLICATIVO
 - Chrome no Android: abra o endereço, toque em ⋮ e escolha "Instalar app" (ou "Adicionar à tela inicial").
@@ -41,13 +60,14 @@ SOBRE OS DADOS
 O backup de verdade dos seus trabalhos é o arquivo .traco.json. O Traço também guarda no navegador uma cópia de recuperação, os trabalhos recentes e os modelos de formato personalizados. Esses dados ficam no navegador daquele aparelho e domínio: limpar os dados do site apaga tudo isso, e trocar de navegador, de aparelho ou de endereço começa do zero. Como o github.io é o mesmo domínio para todos os seus repositórios, "limpar dados do site" afeta todos os apps publicados nele.
 
 ATUALIZAÇÃO DO APLICATIVO
-Esta versão usa o cache "traco-pwa-v1.13". Para publicar uma versão nova:
+Esta versão usa o cache "traco-pwa-v1.16". Para publicar uma versão nova:
 1. Substitua index.html (e os demais arquivos que mudaram) no GitHub.
-2. Troque o número em CACHE_NAME no service-worker.js (ex.: traco-pwa-v1.14) e o número em APP_SHELL, se for o caso.
+2. Troque o número em CACHE_NAME no service-worker.js (ex.: traco-pwa-v1.16) e o número em APP_SHELL, se for o caso.
 3. Abra o Traço com internet: aparece a faixa "Nova versão do Traço pronta" com o botão "Atualizar agora". Se escolher "Depois", a versão nova entra na próxima vez que abrir.
 A versão que está aberta aparece ao lado do nome "Traço" no topo e em Opções > Versões do Traço…
 
 HISTÓRICO DE VERSÕES
+1.14 (01/12/2026) Texto: botões N (negrito), I (itálico) e S (sublinhado) em letra; sobrescrito e subscrito; maiúsculas, minúsculas, primeira maiúscula e cada palavra; histórico das 5 últimas fontes; medida do tamanho em pt, px, mm, cm ou pol; largura da caixa com quebra automática; contorno de vetores e imagens (segue o formato real, inclusive imagem recortada) com espaço em medida; ver e ativar formas alternativas das letras da fonte.
 1.13 (30/11/2026) Nova ferramenta Cortar (faca, atalho K): arraste uma linha sobre as formas e elas são divididas em peças separadas. Shift trava em 45°. Vale para a seleção ou, sem seleção, para todas as formas da folha. Formas fechadas são cortadas por uma linha reta; linhas abertas são partidas nos pontos onde a faca as cruza.
 1.12 (30/11/2026) Corrigido: a edição de texto não abria ao criar um texto ou clicar nele com a ferramenta Texto (faltava declarar a variável da barra de tamanho do texto).
 1.11 (30/11/2026) Forma (A): caixa de seleção de nós. Arraste no espaço vazio (ou dentro da forma, longe das bordas) e os nós dentro da caixa são selecionados enquanto ela passa; Shift soma à seleção atual.
